@@ -1,5 +1,6 @@
 import logging
 import os
+from pathlib import Path
 
 from google import genai
 from klondike.gcp.bigquery import BigQueryConnector
@@ -25,7 +26,7 @@ SCHEMA = {
     "production": "scored_health_metrics",
     "dev": "dbt_dev_health_metrics_staging",
 }
-INPUT_TABLE = f"{SCHEMA[os.environ.get('STAGE', 'dev')]}.stg__01__food_intake"
+INPUT_TABLE = "dbt_health_metrics_staging.stg__01__food_intake"
 OUTPUT_TABLE = f"{SCHEMA[os.environ.get('STAGE', 'dev')]}.food_metrics_scored"
 
 PROMPT = """
@@ -42,7 +43,7 @@ Some reminders:
 * I am trying to lose weight and build muscle, so I want to prioritize high protein and low sugar foods.
 """
 
-with open("src/scores/line_items_to_score.sql", "r") as f:
+with open(Path(__file__).parent / "line_items_to_score.sql", "r") as f:
     LINE_ITEMS_TO_SCORE_QUERY = f.read().format(
         INPUT_TABLE=INPUT_TABLE,
         OUTPUT_TABLE=OUTPUT_TABLE,
