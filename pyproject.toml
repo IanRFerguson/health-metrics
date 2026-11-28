@@ -19,6 +19,9 @@ dependencies = [
     "google-genai>=1.65.0",
     "dbt-bigquery>=1.11.1",
     "sqlfluff>=4.5.0",
+    "typesafe-ai>=0.1.0",
+    "google-cloud-secret-manager>=2.32.0",
+    "typesafe-sdk>=0.7.6",
 ]
 
 [dependency-groups]
