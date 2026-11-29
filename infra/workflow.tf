@@ -68,8 +68,27 @@ resource "google_workflows_workflow" "job_orchestrator" {
               - condition: $${gemini_status.done == true}
                 next: run_dbt_post_gemini
             next: wait_gemini_annotations
+
+        # 4. Jev Workout annotations
+        - run_jev_workout_annotations:
+            call: googleapis.run.v2.projects.locations.jobs.run
+            args:
+              name: ${google_cloud_run_v2_job.jev_workout_annotations.id}
+            result: jev_op
+
+        - wait_jev_workout_annotations:
+            call: googleapis.run.v2.projects.locations.operations.get
+            args:
+              name: $${jev_op.name}
+            result: jev_status
+
+        - check_jev_workout_annotations:
+            switch:
+              - condition: $${jev_status.done == true}
+                next: run_dbt_post_gemini
+            next: wait_jev_workout_annotations
         
-        # 4. DBT post-gemini
+        # 5. DBT post-gemini
         - run_dbt_post_gemini:
             call: googleapis.run.v2.projects.locations.jobs.run
             args:

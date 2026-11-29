@@ -84,8 +84,8 @@ resource "google_cloud_run_v2_job" "transform_job_post_gemini" {
   }
 }
 
-resource "google_cloud_run_v2_job" "gemini_annotations" {
-  name           = "gemini-annotations"
+resource "google_cloud_run_v2_job" "gemini_food_annotations" {
+  name           = "gemini--food-scores"
   location       = "us-central1"
   client         = "gcloud"
   client_version = "552.0.0"
@@ -118,8 +118,40 @@ resource "google_cloud_run_v2_job" "gemini_annotations" {
         }
 
         env {
-          name  = "GEMINI_API_KEY"
-          value = var.GEMINI_API_KEY
+          name = "GEMINI_API_KEY"
+          value_source {
+            secret_key_ref {
+              secret  = "gemini-api-key"
+              version = "latest"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+resource "google_cloud_run_v2_job" "jev_workout_annotations" {
+  name           = "jev--workout-scores"
+  location       = "us-central1"
+  client         = "gcloud"
+  client_version = "552.0.0"
+
+  template {
+    template {
+
+      service_account = google_service_account.health_metrics_sa.email
+      max_retries     = 0
+
+      containers {
+        image = "us-central1-docker.pkg.dev/ian-is-online/health-metrics/pipeline-image:latest"
+
+        command = ["uv"]
+        args    = ["run", "/app/src/scores/workout_scores/run_jev_workout_scores.py"]
+
+        env {
+          name  = "STAGE"
+          value = "production"
         }
       }
     }
