@@ -27,21 +27,29 @@ else:
 # Describe concrete situations rather than degrees ("moderately hard" doesn't help Jev)
 WORKOUT_QUESTIONS = {
     "intensity": Score(
-        instructions="How physically demanding was this workout?",
+        instructions=(
+            "Rate the physical exertion of the workout using the available metrics, ignoring total duration. "
+            "For runs, weight pace_seconds, average_heart_rate, max_heart_rate, and active_energy. "
+            "For FUNCTIONAL STRENGTH TRAINING and OUTDOOR CYCLING where pace_seconds is null, weight "
+            "average_heart_rate, max_heart_rate (including spikes above average_heart_rate), and active_energy."
+        ),
         criteria=[
-            "Easy recovery effort: slow jog or light lifting, breathing barely elevated",
-            "Steady moderate effort: comfortable pace or standard sets, could hold a conversation",
-            "Hard effort: tempo pace, intervals, or heavy lifting; conversation difficult",
-            "Near-maximal effort: race pace, long hard run, or very heavy lifting to failure",
+            "Low exertion: easy walk or low-strain session with low average_heart_rate (under ~100 bpm) and minimal max_heart_rate spike.",
+            "Steady moderate exertion: brisk walk, easy cycle, or controlled strength/run session with average_heart_rate roughly 100-135 bpm and moderate max_heart_rate.",
+            "Hard exertion: sustained run or intense strength/conditioning session with average_heart_rate around 135-150 bpm or max_heart_rate reaching ~155+ bpm.",
+            "Very hard / peak exertion: fast or sustained high-output effort with average_heart_rate above ~150 bpm or sustained high active_energy burn rate.",
         ],
     ),
     "volume": Score(
-        instructions="How much total work did this workout represent?",
+        instructions=(
+            "Rate total session workload primarily from workout_duration and active_energy, using "
+            "distance_in_miles when present for runs and walks."
+        ),
         criteria=[
-            "Short session: under ~20 minutes or under ~2 miles",
-            "Typical session: roughly 30-45 minutes or 3-5 miles",
-            "Long session: roughly an hour or 6-9 miles",
-            "Very long session: well over an hour or 10+ miles",
+            "Brief session: under ~25 minutes (often ~1-2 miles walking/cycling or a ~17-23 minute strength session).",
+            "Standard session: roughly 25-40 minutes (or ~2-4 miles).",
+            "Long session: roughly 40-60 minutes (or ~4-6 miles).",
+            "Extended session: over 60 minutes or 6+ miles.",
         ],
     ),
 }
