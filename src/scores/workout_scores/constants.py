@@ -1,35 +1,19 @@
 import os
-from typing import Optional
 
-from google.cloud.secretmanager_v1 import SecretManagerServiceClient
 from klondike.gcp.bigquery import BigQueryConnector
 from typesafe_sdk import Score
+
+from common import get_secret_value
 
 #####
 
 PRODUCTION_RUN = os.environ.get("STAGE", "") == "production"
 
-INPUT_TABLE = "dbt_health_metrics_staging.stg__01__workouts"
-OUTPUT_TABLE = f"{'dbt_health_metrics_staging' if not PRODUCTION_RUN else 'scored_health_metrics'}.workouts_scored"
+INPUT_TABLE = "dbt_health_metrics_staging.stg__00__workouts"
+OUTPUT_TABLE = f"{'dev__staging' if not PRODUCTION_RUN else 'scored_health_metrics'}.workouts_scored"
 
 
-def get_secret_value(
-    secret_name: str,
-    secret_client: Optional[SecretManagerServiceClient] = None,
-    version: Optional[str] = "latest",
-    gcp_project_id: str = "ian-is-online",
-) -> str:
-    secret_client = secret_client or SecretManagerServiceClient()
-
-    secret_path = secret_client.secret_version_path(
-        gcp_project_id, secret_name, version
-    )
-    response = secret_client.access_secret_version(request={"name": secret_path})
-
-    return response.payload.data.decode("UTF-8")
-
-
-JEV_API_KEY = get_secret_value(secret_name="jev-api-key")
+JEV_API_KEY = get_secret_value(secret_name="jev-api-key", version="1")
 
 
 if os.environ.get("STAGE") == "dev":

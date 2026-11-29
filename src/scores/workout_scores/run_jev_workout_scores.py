@@ -1,18 +1,16 @@
-from typing import Optional
-
 import click
 import polars as pl
 from klondike.gcp.bigquery import BigQueryConnector
 
-from common.logger import metrics_logger
-from scores.workout_scores.constants import (
+from common import metrics_logger
+from src.scores.workout_scores.constants import (
     INPUT_TABLE,
     JEV_API_KEY,
     KLONDIKE_CONNECTOR,
     OUTPUT_TABLE,
     WORKOUT_QUESTIONS,
 )
-from scores.workout_scores.jev_model import JevScoringModel
+from src.scores.workout_scores.jev_model import JevScoringModel
 
 #####
 
@@ -70,7 +68,7 @@ def cli(limit: int | None = None, full_refresh: bool = False):
 
     metrics_logger.info("Writing scored data to %s...", OUTPUT_TABLE)
     KLONDIKE_CONNECTOR.write_dataframe(
-        df=scored, table_name=OUTPUT_TABLE, if_exists="drop"
+        df=scored, table_name=OUTPUT_TABLE, if_exists="append"
     )
     metrics_logger.info("Success!")
 
