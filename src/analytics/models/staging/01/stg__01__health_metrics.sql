@@ -27,34 +27,6 @@ WITH
         GROUP BY ALL
     ),
 
-    workouts AS (
-        SELECT
-
-            workout_date AS target_date,
-            time_of_day,
-            ARRAY_AGG(
-                STRUCT(
-                    workout_type,
-                    high_impact,
-                    distance_in_miles,
-                    pace_seconds,
-                    {{ format_pace_string("pace_seconds") }} AS pace,
-                    workout_duration,
-                    TIME_DIFF(
-                        CAST(workout_duration AS TIME), TIME '00:00:00', MINUTE
-                    ) AS duration_minutes,
-                    total_energy,
-                    active_energy,
-                    max_heart_rate,
-                    average_heart_rate,
-                    step_count AS exercise_step_count
-                )
-            ) AS daily_workouts
-
-        FROM {{ ref("stg__00__workouts") }}
-        GROUP BY 1, 2
-    ),
-
     health_metrics AS (
         SELECT
 
@@ -86,7 +58,6 @@ SELECT
     health_metrics.sum_flights_climbed,
     health_metrics.sum_step_count,
     CAST(health_metrics.weight_lb AS FLOAT64) AS weight_lb,
-    workouts.daily_workouts,
     food_intake.food_line_items,
     {{
         dbt_utils.generate_surrogate_key(
@@ -98,10 +69,6 @@ SELECT
     }} AS surrogate_pk
 
 FROM health_metrics
-LEFT JOIN workouts
-    ON
-        health_metrics.target_date = workouts.target_date
-        AND health_metrics.time_of_day = workouts.time_of_day
 LEFT JOIN food_intake
     ON
         health_metrics.target_date = food_intake.target_date

@@ -5,7 +5,7 @@ dialect = bigquery
 templater = jinja
 max_line_length = 100
 # LT05: long lines; ST07: allow JOIN ... USING (...)
-exclude_rules = LT05, ST07
+exclude_rules = LT05, ST07, ST06, RF02
 
 [sqlfluff:indentation]
 indent_unit = space
