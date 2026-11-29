@@ -1,7 +1,6 @@
 {{
     config(
-        alias="metrics_per_month",
-        enabled=false
+        alias="metrics_per_month"
     )
 }}
 
