@@ -1,21 +1,15 @@
 {% macro generate_schema_name(custom_schema_name, node) -%}
-
-    {%- set default_schema = target.schema -%}
-    
-    {# If the model is in the "marts" directory, we want to omit the schema prefix #}
-    {%- set omit_schema_prefix = node.path.startswith("marts") and target.name == "cloud" -%}
-    
+    {# If we're not supplying a custom schema, use the profile default #}
     {%- if custom_schema_name is none -%}
+        {{ target.schema }}
 
-        {{ default_schema }}
-
-    {%- elif omit_schema_prefix -%}
-
+    {# Production runs should always use the schema override #}
+    {%- elif target.name == "cloud" -%}
         {{ custom_schema_name | trim }}
 
+    {# Development runs should append a schema prefix #}
     {%- else -%}
-
-        {{ default_schema }}_{{ custom_schema_name | trim }}
+        {{ target.schema }}__{{ custom_schema_name | trim }}
 
     {%- endif -%}
 

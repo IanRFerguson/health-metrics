@@ -1,0 +1,4 @@
+models:
+  - name: stg__02__metrics_per_day
+    description: "Represents one row per day, with scored food items and workout stats joined in"
+

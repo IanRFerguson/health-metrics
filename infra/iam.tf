@@ -18,6 +18,7 @@ locals {
     "monitoring.alertPolicyEditor",
     "workflows.invoker",
     "eventarc.eventReceiver",
+    "secretmanager.secretAccessor"
   ]
 }
 

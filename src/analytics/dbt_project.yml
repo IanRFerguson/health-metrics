@@ -42,4 +42,5 @@ models:
     marts:
       +schema: health_metrics_marts
       +tags: ["marts"]
+      +materialized: view
   
