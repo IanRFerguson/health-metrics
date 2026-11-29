@@ -54,7 +54,7 @@ resource "google_workflows_workflow" "job_orchestrator" {
         - run_gemini_annotations:
             call: googleapis.run.v2.projects.locations.jobs.run
             args:
-              name: ${google_cloud_run_v2_job.gemini_annotations.id}
+              name: ${google_cloud_run_v2_job.gemini_food_annotations.id}
             result: gemini_op
         
         - wait_gemini_annotations:
