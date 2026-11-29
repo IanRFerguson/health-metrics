@@ -5,7 +5,7 @@ health_metrics:
       type: bigquery
       method: oauth
       project: ian-is-online
-      dataset: dbt_dev
+      dataset: dev
       threads: 4
       location: us
 
