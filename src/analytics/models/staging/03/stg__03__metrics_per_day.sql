@@ -30,7 +30,7 @@ WITH
             hm.total_stand_count,
             hm.total_flights_climbed,
             hm.total_step_count,
-            hm.all_daily_workouts,
+            hm.daily_workouts,
             hm.max_weight_lb,
             hm.scored_food_line_items,
             hm.min_food_score,

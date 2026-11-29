@@ -84,30 +84,38 @@ WITH
             target_date,
             ARRAY_AGG(
                 STRUCT(
-                    dw.jworkout_type,
-                    dw.jhigh_impact,
-                    dw.jtime_of_day,
-                    dw.jdistance_in_miles,
-                    dw.jpace_seconds,
-                    dw.jpace,
-                    dw.jworkout_duration,
-                    dw.jduration_minutes,
-                    dw.jtotal_energy,
-                    dw.jactive_energy,
-                    dw.jmax_heart_rate,
-                    dw.javerage_heart_rate,
-                    dw.jexercise_step_count,
+                    dw.surrogate_pk,
+                    dw.workout_type,
+                    dw.high_impact,
+                    dw.time_of_day,
+                    dw.distance_in_miles,
+                    dw.pace_seconds,
+                    dw.pace,
+                    dw.workout_duration,
+                    dw.duration_minutes,
+                    dw.total_energy,
+                    dw.active_energy,
+                    dw.max_heart_rate,
+                    dw.average_heart_rate,
+                    dw.exercise_step_count,
                     ws.intensity_score,
                     ws.intensity_confidence,
                     ws.volume_score,
                     ws.volume_confidence
                 )
-            ) AS daily_workouts
+            ) AS daily_workouts,
+
+            LOGICAL_OR(dw.high_impact) AS has_high_impact_workout,
+            SUM(
+                CASE
+                    WHEN dw.workout_type LIKE '%RUN%' THEN dw.distance_in_miles
+                    ELSE 0
+                END
+            ) AS total_miles_run
 
         FROM {{ ref("stg__01__workouts") }},
             UNNEST(daily_workouts) AS dw
         LEFT JOIN {{ source("scored_records", "workouts_scored") }} AS ws USING (surrogate_pk)
-        WHERE dw.high_impact
         GROUP BY target_date
     ),
 
@@ -139,7 +147,9 @@ SELECT
     fa.total_food_score,
     fa.total_estimated_calories,
     fa.total_estimated_protein,
-    wm2.daily_workouts
+    wm2.daily_workouts,
+    wm2.has_high_impact_workout,
+    wm2.total_miles_run
 
 FROM staged
 LEFT JOIN weight_modeled AS wm USING (target_date)

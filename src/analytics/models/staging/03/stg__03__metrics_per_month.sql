@@ -72,33 +72,59 @@ WITH
         FROM weekly_stats
         LEFT JOIN daily_stats USING (year, month)
         LEFT JOIN workout_stats USING (year, month)
+    ),
+
+    modeled AS (
+        SELECT
+
+            *,
+            ROUND((
+                avg_step_count - LAG(avg_step_count) OVER (ORDER BY year, month)
+            )
+            / NULLIF(LAG(avg_step_count) OVER (ORDER BY year, month), 0
+            ) * 100.0, 3) AS step_count_pct_change,
+
+            ROUND((
+                avg_weight_lb - LAG(avg_weight_lb) OVER (ORDER BY year, month)
+            )
+            / NULLIF(LAG(avg_weight_lb) OVER (ORDER BY year, month), 0
+            ) * 100.0, 3) AS weight_pct_change,
+
+            -- Total weight loss since new years
+            ROUND((avg_weight_lb - 220.2) / 220.2 * 100.0, 3)
+                AS weight_loss_since_new_year_pct,
+
+            ROUND((
+                avg_running_workouts_per_week
+                - LAG(avg_running_workouts_per_week) OVER (ORDER BY year, month)
+            )
+            / NULLIF(LAG(avg_running_workouts_per_week) OVER (ORDER BY year, month), 0
+            ) * 100.0, 3) AS runs_per_week_pct_change
+
+        FROM joined
+        ORDER BY year, month
     )
 
 SELECT
 
-    *,
-    ROUND((
-        avg_step_count - LAG(avg_step_count) OVER (ORDER BY year, month)
-    )
-    / NULLIF(LAG(avg_step_count) OVER (ORDER BY year, month), 0
-    ) * 100.0, 3) AS step_count_pct_change,
+    year,
+    month,
+    avg_running_workouts_per_week,
+    weeks_running_goal_met,
+    pct_weeks_running_goal_met,
+    avg_active_energy_kcal,
+    avg_exercise_minutes,
+    avg_stand_cound,
+    avg_step_count,
+    min_weight_lb,
+    avg_weight_lb,
+    max_weight_lb,
+    total_workouts,
+    running_workouts,
+    strength_workouts,
+    high_impact_workouts,
+    total_miles_run,
+    step_count_pct_change,
+    weight_pct_change
 
-    ROUND((
-        avg_weight_lb - LAG(avg_weight_lb) OVER (ORDER BY year, month)
-    )
-    / NULLIF(LAG(avg_weight_lb) OVER (ORDER BY year, month), 0
-    ) * 100.0, 3) AS weight_pct_change,
-
-    -- Total weight loss since new years
-    ROUND((avg_weight_lb - 220.2) / 220.2 * 100.0, 3)
-        AS weight_loss_since_new_year_pct,
-
-    ROUND((
-        avg_running_workouts_per_week
-        - LAG(avg_running_workouts_per_week) OVER (ORDER BY year, month)
-    )
-    / NULLIF(LAG(avg_running_workouts_per_week) OVER (ORDER BY year, month), 0
-    ) * 100.0, 3) AS runs_per_week_pct_change
-
-FROM joined
-ORDER BY year, month
+FROM modeled
