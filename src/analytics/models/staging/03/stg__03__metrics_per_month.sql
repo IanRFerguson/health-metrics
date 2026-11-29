@@ -114,7 +114,7 @@ SELECT
     pct_weeks_running_goal_met,
     avg_active_energy_kcal,
     avg_exercise_minutes,
-    avg_stand_cound,
+    avg_stand_count,
     avg_step_count,
     min_weight_lb,
     avg_weight_lb,
