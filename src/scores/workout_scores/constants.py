@@ -9,7 +9,7 @@ from common import get_secret_value
 
 PRODUCTION_RUN = os.environ.get("STAGE", "") == "production"
 
-INPUT_TABLE = "dbt_health_metrics_staging.stg__00__workouts"
+INPUT_TABLE = "health_metrics_staging.stg__00__workouts"
 OUTPUT_TABLE = f"{'dev__staging' if not PRODUCTION_RUN else 'scored_health_metrics'}.workouts_scored"
 
 

@@ -6,7 +6,7 @@ from google.cloud.exceptions import NotFound
 from google.genai import types
 
 from common.logger import metrics_logger
-from scores.food_scores.constants import (
+from src.scores.food_scores.constants import (
     GEMINI_CLIENT,
     GEMINI_MODEL,
     INPUT_TABLE,

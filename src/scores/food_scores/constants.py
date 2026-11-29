@@ -24,9 +24,9 @@ GEMINI_MODEL = "gemini-2.5-pro"
 
 SCHEMA = {
     "production": "scored_health_metrics",
-    "dev": "dbt_dev_health_metrics_staging",
+    "dev": "dev__health_metrics_staging",
 }
-INPUT_TABLE = "dbt_health_metrics_staging.stg__01__food_intake"
+INPUT_TABLE = "health_metrics_staging.stg__01__food_intake"
 OUTPUT_TABLE = f"{SCHEMA[os.environ.get('STAGE', 'dev')]}.food_metrics_scored"
 
 PROMPT = """
