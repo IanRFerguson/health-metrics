@@ -56,11 +56,13 @@ def cli(full_refresh: bool = False):
         metrics_logger.info("No new line items to score. Exiting.")
         return
 
+    metrics_logger.info("* Processing %d line items...", df.height)
+
     # Process each row with Gemini
     scores = []
     for index, row in enumerate(df.iter_rows()):
         if index % 10 == 0:
-            metrics_logger.info("Processing row %d/%d...", index + 1, df.height)
+            metrics_logger.info("** Processing row %d/%d...", index + 1, df.height)
 
         metrics_logger.debug("Raw input: %s", row)
 
