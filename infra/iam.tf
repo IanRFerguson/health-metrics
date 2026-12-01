@@ -17,6 +17,7 @@ locals {
     "monitoring.notificationChannelEditor",
     "monitoring.alertPolicyEditor",
     "workflows.invoker",
+    "workflows.viewer", # list active executions for the run-pipeline concurrency guard
     "eventarc.eventReceiver",
     "secretmanager.secretAccessor"
   ]

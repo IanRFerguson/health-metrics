@@ -14,11 +14,12 @@ resource "google_pubsub_topic_iam_member" "gcs_publisher" {
 
 # Publish to the topic whenever a new object is finalized in the bucket
 resource "google_storage_notification" "file_upload" {
-  bucket         = google_storage_bucket.food_diary_bucket.name
-  payload_format = "JSON_API_V1"
-  topic          = google_pubsub_topic.gcs_file_uploads.id
-  event_types    = ["OBJECT_FINALIZE"]
-  depends_on     = [google_pubsub_topic_iam_member.gcs_publisher]
+  bucket            = google_storage_bucket.food_diary_bucket.name
+  payload_format    = "JSON_API_V1"
+  topic             = google_pubsub_topic.gcs_file_uploads.id
+  event_types       = ["OBJECT_FINALIZE"]
+  depends_on        = [google_pubsub_topic_iam_member.gcs_publisher]
+  custom_attributes = {}
 }
 
 # Eventarc trigger: new Pub/Sub message → execute the pipeline workflow

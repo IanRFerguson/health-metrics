@@ -8,10 +8,40 @@ resource "google_workflows_workflow" "job_orchestrator" {
   description     = "Orchestrates Load Job then Transform Job"
   service_account = google_service_account.health_metrics_sa.email
 
+  # Enables per-step progress in the Workflows console
+  execution_history_level = "EXECUTION_HISTORY_DETAILED"
+
   # Using $$ to escape Terraform interpolation for Workflow variables
   source_contents = <<-EOF
     main:
       steps:
+        # 0. Concurrency guard: wait until this is the oldest ACTIVE execution
+        #    of this workflow, so runs are serialized (FIFO, concurrency = 1)
+        - init_guard:
+            assign:
+              - workflow_parent: $${"projects/" + sys.get_env("GOOGLE_CLOUD_PROJECT_ID") + "/locations/" + sys.get_env("GOOGLE_CLOUD_LOCATION") + "/workflows/" + sys.get_env("GOOGLE_CLOUD_WORKFLOW_ID")}
+              - my_execution_suffix: $${"/executions/" + sys.get_env("GOOGLE_CLOUD_WORKFLOW_EXECUTION_ID") + "$"}
+
+        - list_active_executions:
+            call: googleapis.workflowexecutions.v1.projects.locations.workflows.executions.list
+            args:
+              parent: $${workflow_parent}
+              filter: 'state="ACTIVE"'
+              orderBy: startTime
+              pageSize: 1
+            result: active_executions
+
+        - check_turn:
+            switch:
+              - condition: $${text.match_regex(active_executions.executions[0].name, my_execution_suffix)}
+                next: run_load_job
+
+        - wait_for_turn:
+            call: sys.sleep
+            args:
+              seconds: 60
+            next: list_active_executions
+
         # 1. Load job
         - run_load_job:
             call: googleapis.run.v2.projects.locations.jobs.run
@@ -66,7 +96,7 @@ resource "google_workflows_workflow" "job_orchestrator" {
         - check_gemini_annotations:
             switch:
               - condition: $${gemini_status.done == true}
-                next: run_dbt_post_gemini
+                next: run_jev_workout_annotations
             next: wait_gemini_annotations
 
         # 4. Jev Workout annotations
