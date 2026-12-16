@@ -44,3 +44,10 @@ models:
       +tags: ["marts"]
       +materialized: view
   
+
+vars:
+  # Highest Jev score level per question, i.e. len(criteria) - 1 in
+  # src/scores/workout_scores/constants.py -- keep these in sync
+  jev_max_score_level:
+    intensity: 3
+    volume: 3

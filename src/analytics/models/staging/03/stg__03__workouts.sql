@@ -1,7 +1,7 @@
 SELECT
     {{
         dbt_utils.star(
-            ref("stg__01__workouts")
+            ref("stg__02__workouts")
         )
     }}
-FROM {{ ref("stg__01__workouts") }}
+FROM {{ ref("stg__02__workouts") }}

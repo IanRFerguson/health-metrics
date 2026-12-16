@@ -14,7 +14,7 @@ SELECT
     ROUND(AVG(dw.total_energy), 3) AS average_total_energy,
     ROUND(AVG(dw.active_energy), 3) AS average_active_energy
 
-FROM {{ ref("stg__01__workouts") }},
+FROM {{ ref("stg__02__workouts") }},
     UNNEST(daily_workouts) AS dw
 WHERE dw.high_impact
 GROUP BY year, month, workout_type
