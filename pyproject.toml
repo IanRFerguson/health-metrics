@@ -18,18 +18,18 @@ dependencies = [
     "resend>=2.22.0",
     "google-genai>=1.65.0",
     "dbt-bigquery>=1.11.1",
-    "sqlfluff>=4.5.0",
     "typesafe-ai>=0.1.0",
     "google-cloud-secret-manager>=2.32.0",
     "typesafe-sdk>=0.7.6",
 ]
 
 [dependency-groups]
-development = [
-    "ruff>=0.15.17",
-    "pre-commit>=4.6.0",
-    "sqlfluff>=4.5.0",
-]
+development = ["ruff>=0.15.17", "pre-commit>=4.6.0", "sqlfluff>=4.5.0"]
+
+[tool.uv]
+# chardet arrives via sqlfluff -> diff-cover; requests (and snowflake's vendored copy)
+# warn on chardet >= 6 with RequestsDependencyWarning
+constraint-dependencies = ["chardet<6"]
 
 
 [tool.ruff]

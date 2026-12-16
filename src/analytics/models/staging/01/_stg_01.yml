@@ -12,3 +12,6 @@ models:
     tests:
       - unique:
           column_name: target_date
+  
+  - name: stg__01__food_intake
+    description: "This table is fed into the Gemini pipeline for annotations - don't delete it!"
