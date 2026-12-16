@@ -81,42 +81,25 @@ WITH
     workouts_modeled AS (
         SELECT
 
-            target_date,
-            ARRAY_AGG(
-                STRUCT(
-                    dw.surrogate_pk,
-                    dw.workout_type,
-                    dw.high_impact,
-                    dw.time_of_day,
-                    dw.distance_in_miles,
-                    dw.pace_seconds,
-                    dw.pace,
-                    dw.workout_duration,
-                    dw.duration_minutes,
-                    dw.total_energy,
-                    dw.active_energy,
-                    dw.max_heart_rate,
-                    dw.average_heart_rate,
-                    dw.exercise_step_count,
-                    ws.intensity_score,
-                    ws.intensity_confidence,
-                    ws.volume_score,
-                    ws.volume_confidence
-                )
-            ) AS daily_workouts,
-
-            LOGICAL_OR(dw.high_impact) AS has_high_impact_workout,
-            SUM(
-                CASE
-                    WHEN dw.workout_type LIKE '%RUN%' THEN dw.distance_in_miles
-                    ELSE 0
-                END
+            wo.target_date,
+            wo.daily_workouts,
+            (
+                SELECT LOGICAL_OR(dw.high_impact)
+                FROM UNNEST(wo.daily_workouts) AS dw
+            ) AS has_high_impact_workout,
+            (
+                SELECT
+                    SUM(
+                        CASE
+                            WHEN dw.workout_type LIKE '%RUN%' THEN dw.distance_in_miles
+                            ELSE 0
+                        END
+                    )
+                FROM UNNEST(wo.daily_workouts) AS dw
             ) AS total_miles_run
 
-        FROM {{ ref("stg__01__workouts") }},
-            UNNEST(daily_workouts) AS dw
-        LEFT JOIN {{ source("scored_records", "workouts_scored") }} AS ws USING (surrogate_pk)
-        GROUP BY target_date
+        -- NOTE: Workout scores are joined in upstream, in stg__02__workouts
+        FROM {{ ref("stg__02__workouts") }} AS wo
     ),
 
     staged AS (

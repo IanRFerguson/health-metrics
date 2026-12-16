@@ -4,7 +4,7 @@ Scores each workout on one or more dimensions with TypeSafe's Jev model. The sta
 
 ## How it works
 
-1. Reads workouts from `INPUT_TABLE`.
+1. Reads workouts from `INPUT_TABLE` whose `surrogate_pk` is not yet in `OUTPUT_TABLE`. With `--full-refresh`, or when the output table doesn't exist, it reads every workout.
 2. Sends each row to Jev as `state`, as a dict. Dates and durations are converted to strings first, and empty values are dropped.
 3. Asks every question in `WORKOUT_QUESTIONS` in one call per row.
 4. For each question `q`, adds two columns:
@@ -69,6 +69,5 @@ Add a `Score` to `WORKOUT_QUESTIONS`. The dict key becomes the column prefix.
 
 ## Known gaps
 
-- `INPUT_TABLE` points to `stg__01__workouts`, which doesn't exist. It should probably be `stg__02__workouts` or `stg__03__workouts`.
-- There's no incremental "unscored only" query yet. Every run scores the whole input table and appends it.
-- The job isn't wired into `infra/cloud_run_job.tf` or `devops/run_pipeline.sh` yet.
+- Jev scores are continuous and not deterministic: scoring the same workout twice gives slightly different values. Each workout is scored once, so its scores stay fixed unless you run `--full-refresh`.
+- A workout whose `surrogate_pk` changes, for example a corrected start time, is scored again as a new row.

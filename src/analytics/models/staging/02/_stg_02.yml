@@ -2,3 +2,19 @@ models:
   - name: stg__02__metrics_per_day
     description: "Represents one row per day, with scored food items and workout stats joined in"
 
+  - name: stg__02__workouts_scored
+    description: >
+      One row per workout with its Jev scores, deduplicated from the
+      scored_health_metrics.workouts_scored table. Raw scores run from 0 to
+      len(criteria) - 1. The _normalized columns rescale them to 0 - 100.
+    tests:
+      - unique:
+          column_name: surrogate_pk
+      - not_null:
+          column_name: surrogate_pk
+
+  - name: stg__02__workouts
+    description: "One row per day with every workout that day, including its Jev intensity and volume scores"
+    tests:
+      - unique:
+          column_name: target_date

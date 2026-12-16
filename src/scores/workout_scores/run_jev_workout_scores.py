@@ -17,7 +17,7 @@ from src.scores.workout_scores.jev_model import JevScoringModel
 
 def get_workouts_to_score(kbq: BigQueryConnector) -> pl.DataFrame:
     """
-    Fetches a DataFrame of workouts to score from the input table.
+    Fetches workouts from the input table that have not been scored yet.
 
     Args:
         kbq: BigQueryConnector, the connector to use for querying the database.
@@ -26,10 +26,19 @@ def get_workouts_to_score(kbq: BigQueryConnector) -> pl.DataFrame:
         pl.DataFrame, the DataFrame containing the workouts to score.
     """
 
-    query = f"SELECT * FROM {INPUT_TABLE}"
-    df = kbq.query(query)
+    # First run (or right after a full refresh): nothing scored yet
+    if not kbq.table_exists(table_name=OUTPUT_TABLE):
+        return kbq.query(f"SELECT * FROM {INPUT_TABLE}")
 
-    return df
+    query = f"""
+        SELECT _it.*
+        FROM {INPUT_TABLE} AS _it
+        WHERE _it.surrogate_pk NOT IN (
+            SELECT DISTINCT surrogate_pk FROM {OUTPUT_TABLE}
+        )
+    """
+
+    return kbq.query(query)
 
 
 @click.command()
@@ -43,9 +52,8 @@ def cli(limit: int | None = None, full_refresh: bool = False):
     if full_refresh:
         metrics_logger.info("Full refresh: dropping %s", OUTPUT_TABLE)
         KLONDIKE_CONNECTOR.query(f"DROP TABLE IF EXISTS {OUTPUT_TABLE};")
-        df = KLONDIKE_CONNECTOR.query(f"SELECT * FROM {INPUT_TABLE}")
-    else:
-        df = get_workouts_to_score(kbq=KLONDIKE_CONNECTOR)
+
+    df = get_workouts_to_score(kbq=KLONDIKE_CONNECTOR)
 
     if df.is_empty():
         metrics_logger.info("No workouts to score. Exiting.")

@@ -46,6 +46,44 @@ WITH
         GROUP BY start_date
     ),
 
+    -- NOTE: Intensity is only comparable within a workout category,
+    -- so we roll it up per category rather than across all workouts
+    intensity_per_category AS (
+        SELECT
+
+            DATE_TRUNC(base.target_date, WEEK (MONDAY)) AS start_date,
+            dw.workout_category,
+            COUNT(*) AS workout_count,
+            ROUND(AVG(dw.intensity_score), 3) AS avg_intensity_score,
+            ROUND(AVG(dw.intensity_score_normalized), 1)
+                AS avg_intensity_score_normalized,
+            ROUND(MAX(dw.intensity_score_normalized), 1)
+                AS max_intensity_score_normalized
+
+        FROM base,
+            UNNEST(base.daily_workouts) AS dw
+        GROUP BY start_date, dw.workout_category
+    ),
+
+    intensity_metrics AS (
+        SELECT
+
+            start_date,
+            ARRAY_AGG(
+                STRUCT(
+                    workout_category,
+                    workout_count,
+                    avg_intensity_score,
+                    avg_intensity_score_normalized,
+                    max_intensity_score_normalized
+                )
+                ORDER BY workout_category
+            ) AS intensity_by_workout_category
+
+        FROM intensity_per_category
+        GROUP BY start_date
+    ),
+
     staged AS (
         SELECT
 
@@ -88,6 +126,7 @@ WITH
             workout_metrics.running_workouts,
             workout_metrics.total_miles_run,
             workout_metrics.pace AS avg_pace,
+            intensity_metrics.intensity_by_workout_category,
             workout_metrics.total_miles_run >= 10.0 AS running_goal_met,
 
             CURRENT_TIMESTAMP() AS _dbt_last_run_at,
@@ -115,6 +154,7 @@ WITH
 
         FROM staged
         LEFT JOIN workout_metrics ON staged.start_date = workout_metrics.start_date
+        LEFT JOIN intensity_metrics ON staged.start_date = intensity_metrics.start_date
     )
 
 SELECT
@@ -146,6 +186,7 @@ SELECT
     running_workouts,
     total_miles_run,
     avg_pace,
+    intensity_by_workout_category,
     running_goal_met,
     _dbt_last_run_at,
     _is_current_week
