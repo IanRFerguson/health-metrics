@@ -125,6 +125,7 @@ SELECT
     high_impact_workouts,
     total_miles_run,
     step_count_pct_change,
-    weight_pct_change
+    weight_pct_change,
+    weight_loss_since_new_year_pct
 
 FROM modeled
