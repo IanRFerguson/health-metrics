@@ -77,7 +77,10 @@ export default function GoodDaysPlot({ data }) {
         const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }[event.key];
         if (!step) return;
         event.preventDefault();
-        setSelected(Math.min(lastDay, Math.max(firstDay, activeDay + step * DAY_MS)));
+        const nextDay = Math.min(lastDay, Math.max(firstDay, activeDay + step * DAY_MS));
+        setSelected(nextDay);
+        const nextCell = event.currentTarget.querySelectorAll('.good-days-cell')[(nextDay - firstDay) / DAY_MS];
+        nextCell?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     };
 
     return (
