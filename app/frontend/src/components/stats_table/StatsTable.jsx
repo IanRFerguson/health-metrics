@@ -1,50 +1,12 @@
-import { useState, useEffect } from "react";
 import "./StatsTable.css";
-import { CACHE_DURATION_MS } from "../Constants.js";
+import useApiData from "../../useApiData.js";
 
 function tidyColumnName(name) {
     return name.replace(/_/g, ' ').replace(/pct/gi, '%').replace(/avg/gi, 'Average').toUpperCase();
 }
 
-function StatsTable() {
-    const [data, setData] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchMonthlyStats = async () => {
-            setLoading(true);
-            try {
-                const cacheKey = 'monthly_stats';
-                const cacheTimestampKey = `${cacheKey}_timestamp`;
-
-                const cachedData = sessionStorage.getItem(cacheKey);
-                const cacheTimestamp = sessionStorage.getItem(cacheTimestampKey);
-
-                if (cachedData && cacheTimestamp) {
-                    const age = Date.now() - parseInt(cacheTimestamp);
-                    if (age < CACHE_DURATION_MS) {
-                        setData(JSON.parse(cachedData));
-                        setLoading(false);
-                        return;
-                    }
-                }
-
-                const response = await fetch('/api/monthly-stats');
-                if (!response.ok) throw new Error('Failed to fetch monthly stats');
-                const result = await response.json();
-                setData(result);
-                sessionStorage.setItem(cacheKey, JSON.stringify(result));
-                sessionStorage.setItem(cacheTimestampKey, Date.now().toString());
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchMonthlyStats();
-    }, []);
+function StatsTable({ year }) {
+    const { data, error, loading } = useApiData(`/api/monthly-stats?year=${year}`);
 
     // Calculate min and max for each column
     const getColumnStats = (columnName) => {
