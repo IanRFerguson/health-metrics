@@ -32,3 +32,26 @@ def get_dbt_last_updated_at():
     metrics_logger.info(f"dbt last updated at: {last_updated_at}")
 
     return jsonify({"last_updated_at": last_updated_at.isoformat()})
+
+
+@bp.route("/years", methods=["GET"])
+def get_years():
+    """
+    This endpoint retrieves the years that have
+    weekly health metrics, latest first.
+    """
+
+    metrics_logger.info("Fetching available years from BigQuery")
+
+    # TODO - Let's move the project / dataset to a config at some point
+    query = """
+    SELECT DISTINCT
+        EXTRACT(YEAR FROM start_date) AS year
+    FROM `ian-is-online.health_metrics_marts.metrics_per_week`
+    ORDER BY year DESC
+    """
+    metrics_logger.debug(f"Executing query: {query}")
+
+    results = BQ_CLIENT.query(query).result()
+
+    return jsonify({"years": [row["year"] for row in results]})

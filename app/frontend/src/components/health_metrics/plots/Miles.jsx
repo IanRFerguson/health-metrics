@@ -10,7 +10,7 @@ const dailyTooltipSeries = [
     {
         label: "Duration",
         accessor: (data) => {
-            const runningWorkout = data.all_daily_workouts?.find(w => w.workout_type?.includes('RUN'));
+            const runningWorkout = data.daily_workouts?.find(w => w.workout_type?.includes('RUN'));
             return runningWorkout?.workout_duration;
         },
         color: "#8884d8"
@@ -18,7 +18,7 @@ const dailyTooltipSeries = [
     {
         label: "Pace",
         accessor: (data) => {
-            const runningWorkout = data.all_daily_workouts?.find(w => w.workout_type?.includes('RUN'));
+            const runningWorkout = data.daily_workouts?.find(w => w.workout_type?.includes('RUN'));
             return runningWorkout?.pace;
         },
         color: "#8884d8"
