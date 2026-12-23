@@ -14,7 +14,7 @@ select
   total_active_energy_kcal,
   total_step_count,
   max_weight_lb,
-  all_daily_workouts,
+  daily_workouts,
   scored_food_line_items
 from health_metrics_marts.metrics_per_day
 where target_date between (select start_date from date_bookends) and (select end_date from date_bookends)
