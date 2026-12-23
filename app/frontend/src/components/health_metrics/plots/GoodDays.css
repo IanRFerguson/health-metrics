@@ -1,0 +1,98 @@
+/* The calendar is as tall as its content, unlike the fixed-height charts */
+.health-metrics-chart-wrapper:has(.good-days) {
+    height: auto;
+}
+
+.good-days {
+    width: 100%;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.good-days-summary {
+    font-weight: bold;
+}
+
+/* Small screens scroll the year sideways instead of shrinking the squares */
+.good-days-scroll {
+    width: 100%;
+    max-width: 1100px;
+    overflow-x: auto;
+}
+
+.good-days-grid {
+    display: grid;
+    grid-template-rows: 18px repeat(7, auto);
+    grid-auto-columns: minmax(13px, 20px);
+    gap: 3px;
+    padding: 4px;
+}
+
+.good-days-grid:focus-visible {
+    outline: 2px solid #3b82f6;
+    border-radius: 4px;
+}
+
+.good-days-month {
+    grid-row: 1;
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+    /* The label is wider than its one-week column */
+    width: 0;
+}
+
+.good-days-cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    border: 1px solid transparent;
+}
+
+.good-days-cell.good {
+    background-color: #16a34a;
+}
+
+.good-days-cell.not-good {
+    background-color: rgba(136, 136, 136, 0.45);
+}
+
+.good-days-cell.not-judged {
+    border: 1px dashed rgba(136, 136, 136, 0.6);
+}
+
+.good-days-grid .good-days-cell {
+    cursor: pointer;
+}
+
+.good-days-cell.selected {
+    outline: 2px solid #3b82f6;
+}
+
+.good-days-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    font-size: 14px;
+}
+
+.good-days-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.good-days-legend .good-days-cell {
+    width: 14px;
+}
+
+/* Fixed height, so the calendar doesn't jump as the selected day changes */
+.good-days-detail {
+    min-height: 100px;
+    text-align: center;
+    font-size: 14px;
+    padding: 0 16px;
+}

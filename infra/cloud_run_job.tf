@@ -95,6 +95,7 @@ resource "google_cloud_run_v2_job" "gemini_food_annotations" {
 
       service_account = google_service_account.health_metrics_sa.email
       max_retries     = 0
+      timeout         = "3600s"
 
       containers {
         image = "us-central1-docker.pkg.dev/ian-is-online/health-metrics/pipeline-image:latest"

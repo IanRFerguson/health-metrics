@@ -4,9 +4,10 @@
     inputs (see the calculate_good_day_threshold macro).
 
     Relative thresholds compare a day against a baseline built from the
-    previous 14 calendar days (excluding the day itself). Days without logged
-    values are left out of the baseline, and a baseline needs at least
-    `min_baseline_days` logged days; otherwise the threshold is NULL.
+    previous 14 days with scored food (excluding the day itself), however long
+    ago those were. That way a gap in food logging doesn't leave the days after
+    it unjudged. A baseline needs at least `min_baseline_days` days; otherwise
+    the threshold is NULL.
 #}
 {% set min_baseline_days = 7 %}
 
@@ -27,14 +28,18 @@ WITH
         -- when the baselines are computed below.
         SELECT
             *,
-            ARRAY_AGG(STRUCT(avg_food_score AS val)) OVER prior_14_days AS prior_food_scores,
-            ARRAY_AGG(STRUCT(total_estimated_calories AS val)) OVER prior_14_days AS prior_estimated_calories,
-            ARRAY_AGG(STRUCT(total_estimated_protein AS val)) OVER prior_14_days AS prior_estimated_protein
+            ARRAY_AGG(STRUCT(avg_food_score AS val)) OVER prior_14_logged_days AS prior_food_scores,
+            ARRAY_AGG(STRUCT(total_estimated_calories AS val)) OVER prior_14_logged_days AS prior_estimated_calories,
+            ARRAY_AGG(STRUCT(total_estimated_protein AS val)) OVER prior_14_logged_days AS prior_estimated_protein
 
         FROM base
-        WINDOW prior_14_days AS (
-            ORDER BY UNIX_DATE(target_date)
-            RANGE BETWEEN 14 PRECEDING AND 1 PRECEDING
+        -- Partitioning keeps days without scored food from using up the 14 rows.
+        -- Those days get a meaningless baseline, but their own values are NULL,
+        -- so their food thresholds are still NULL.
+        WINDOW prior_14_logged_days AS (
+            PARTITION BY avg_food_score IS NOT NULL
+            ORDER BY target_date
+            ROWS BETWEEN 14 PRECEDING AND 1 PRECEDING
         )
     ),
 
@@ -68,11 +73,11 @@ WITH
             COALESCE(has_high_impact_workout, FALSE) AS threshold__high_impact_workout,
 
             -- NULL when no food was logged or there isn't enough baseline history
-            -- Food score is >= 75th percentile of the prior 14 days
+            -- Food score is >= 75th percentile of the prior 14 logged days
             avg_food_score >= baseline_food_score_p75 AS threshold__food_score,
-            -- Calories are <= 75th percentile of the prior 14 days
+            -- Calories are <= 75th percentile of the prior 14 logged days
             total_estimated_calories <= baseline_estimated_calories_p75 AS threshold__estimated_calories,
-            -- Protein is >= median of the prior 14 days
+            -- Protein is >= median of the prior 14 logged days
             total_estimated_protein >= baseline_estimated_protein_p50 AS threshold__estimated_protein
 
         FROM baselines

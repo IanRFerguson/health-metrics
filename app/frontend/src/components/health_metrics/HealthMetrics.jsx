@@ -6,7 +6,9 @@ import './HealthMetrics.css';
 import MilesPlot from "./plots/Miles.jsx";
 import WeightPlot from "./plots/Weight.jsx";
 import WorkoutsPlot from "./plots/Workouts.jsx";
-import FoodScores from "./plots/FoodScores.jsx";
+import IntensityPlot from "./plots/Intensity.jsx";
+import RunningEfficiencyPlot from "./plots/RunningEfficiency.jsx";
+import GoodDaysPlot from "./plots/GoodDays.jsx";
 
 
 import { CACHE_DURATION_MS } from "../Constants.js";
@@ -124,7 +126,10 @@ function HealthMetrics() {
         { key: 'total_miles_run', plot_component: MilesPlot, label: 'Miles Run' },
         { key: 'avg_weight_lb', plot_component: WeightPlot, label: 'Weight' },
         { key: 'workouts', plot_component: WorkoutsPlot, label: 'Workouts', endpoint: '/api/workout-stats?daily={daily}', formatFn: formatWorkoutsData },
-        { key: 'food_scores', plot_component: FoodScores, label: 'Food Scores' },
+        { key: 'intensity', plot_component: IntensityPlot, label: 'Workout Intensity' },
+        // Always uses daily data (it rolls up to weeks itself), and sizes its own two charts
+        { key: 'running_efficiency', plot_component: RunningEfficiencyPlot, label: 'Running Efficiency', endpoint: '/api/daily-stats', managesOwnSize: true },
+        { key: 'good_days', plot_component: GoodDaysPlot, label: 'Good Days', endpoint: '/api/daily-stats', managesOwnSize: true, hideDailyToggle: true },
     ];
 
     // This is the value that's currently selected from the dropdown
@@ -262,19 +267,25 @@ function HealthMetrics() {
                 </select>
             </div>
             <div className="health-metrics-chart-wrapper">
-                <ResponsiveContainer width="100%" height="100%">
+                {currentMetric.managesOwnSize ? (
                     <PlotComponent data={data} isDaily={dailyStats} />
-                </ResponsiveContainer>
+                ) : (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <PlotComponent data={data} isDaily={dailyStats} />
+                    </ResponsiveContainer>
+                )}
             </div>
-            <div className="health-metrics-toggle">
-                <label htmlFor="daily-toggle">Daily Stats:</label>
-                <input
-                    type="checkbox"
-                    id="daily-toggle"
-                    checked={dailyStats}
-                    onChange={(e) => setDailyStats(e.target.checked)}
-                />
-            </div>
+            {!currentMetric.hideDailyToggle && (
+                <div className="health-metrics-toggle">
+                    <label htmlFor="daily-toggle">Daily Stats:</label>
+                    <input
+                        type="checkbox"
+                        id="daily-toggle"
+                        checked={dailyStats}
+                        onChange={(e) => setDailyStats(e.target.checked)}
+                    />
+                </div>
+            )}
         </div>
     );
 }
