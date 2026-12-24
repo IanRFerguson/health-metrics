@@ -24,21 +24,22 @@ const TABS = [
             { key: 'avg_weight_lb', label: 'Avg Weight (lb)', format: formatDecimal, lowerIsBetter: true },
             { key: 'avg_daily_protein', label: 'Avg Daily Protein (g)', format: formatWhole },
             { key: 'avg_step_count', label: 'Avg Daily Steps', format: formatWhole },
+            { key: 'pct_good_days', label: '% Good Days', format: formatPercent },
         ],
     },
     {
         key: 'exercise',
         label: 'Exercise',
         columns: [
+            // Running
             { key: 'pct_weeks_running_goal_met', label: '% Running Goal Met', format: formatPercent },
             { key: 'running_workouts', label: 'Runs', format: formatWhole },
             { key: 'total_miles_run', label: 'Miles Run', format: (value) => value.toFixed(2) },
-            { key: 'strength_workouts', label: 'Weight Sessions', format: formatWhole },
-            // Intensity is scored from 0 to 100
-            { key: 'avg_run_intensity', label: 'Avg Run Intensity', format: formatWhole },
-            { key: 'avg_strength_intensity', label: 'Avg Weights Intensity', format: formatWhole },
-            // Fewer seconds is faster
             { key: 'avg_mile_seconds', label: 'Avg Mile', format: formatPace, lowerIsBetter: true },
+            { key: 'avg_run_intensity', label: 'Avg Run Intensity', format: formatWhole },
+            // Strength
+            { key: 'strength_workouts', label: 'Strength Sessions', format: formatWhole },
+            { key: 'avg_strength_intensity', label: 'Avg Strength Intensity', format: formatWhole },
         ],
     },
 ];

@@ -9,6 +9,21 @@ WITH
         FROM {{ ref("stg__02__metrics_per_day") }}
     ),
 
+    good_days AS (
+        SELECT
+
+            EXTRACT(YEAR FROM target_date) AS year,
+            EXTRACT(MONTH FROM target_date) AS month,
+            COUNTIF(is_good_day) AS good_days,
+
+            -- NOTE: is_good_day is NULL when there wasn't enough data to judge
+            -- the day, so those days are left out rather than counted as misses
+            SAFE_DIVIDE(COUNTIF(is_good_day), COUNT(is_good_day)) AS pct_good_days
+
+        FROM {{ ref("stg__03__metrics_per_day") }}
+        GROUP BY year, month
+    ),
+
     daily_stats AS (
         SELECT
 
@@ -118,6 +133,7 @@ WITH
         LEFT JOIN daily_stats USING (year, month)
         LEFT JOIN workout_stats USING (year, month)
         LEFT JOIN scored_workout_stats USING (year, month)
+        LEFT JOIN good_days USING (year, month)
     ),
 
     modeled AS (
@@ -176,6 +192,8 @@ SELECT
     avg_mile_seconds,
     step_count_pct_change,
     weight_pct_change,
-    weight_loss_since_new_year_pct
+    weight_loss_since_new_year_pct,
+    good_days,
+    pct_good_days
 
 FROM modeled
