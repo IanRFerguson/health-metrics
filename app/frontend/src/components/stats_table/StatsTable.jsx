@@ -1,11 +1,50 @@
+import { useState } from "react";
 import "./StatsTable.css";
 import useApiData from "../../useApiData.js";
 
-function tidyColumnName(name) {
-    return name.replace(/_/g, ' ').replace(/pct/gi, '%').replace(/avg/gi, 'Average').toUpperCase();
-}
+const formatDecimal = (value) => value.toFixed(1);
+const formatWhole = (value) => Math.round(value).toLocaleString('en-US');
+const formatPercent = (value) => `${Math.round(value)}%`;
+
+// 605 -> "10:05"
+const formatPace = (seconds) => {
+    const total = Math.round(seconds);
+    return `${Math.floor(total / 60)}:${(total % 60).toString().padStart(2, '0')}`;
+};
+
+// Each tab shows its own columns from the same monthly data. Greener cells are healthier:
+// higher values by default, or lower ones for columns marked lowerIsBetter
+const TABS = [
+    {
+        key: 'health',
+        label: 'Health',
+        columns: [
+            { key: 'min_weight_lb', label: 'Min Weight (lb)', format: formatDecimal, lowerIsBetter: true },
+            { key: 'max_weight_lb', label: 'Max Weight (lb)', format: formatDecimal, lowerIsBetter: true },
+            { key: 'avg_weight_lb', label: 'Avg Weight (lb)', format: formatDecimal, lowerIsBetter: true },
+            { key: 'avg_daily_protein', label: 'Avg Daily Protein (g)', format: formatWhole },
+            { key: 'avg_step_count', label: 'Avg Daily Steps', format: formatWhole },
+        ],
+    },
+    {
+        key: 'exercise',
+        label: 'Exercise',
+        columns: [
+            { key: 'pct_weeks_running_goal_met', label: '% Running Goal Met', format: formatPercent },
+            { key: 'running_workouts', label: 'Runs', format: formatWhole },
+            { key: 'total_miles_run', label: 'Miles Run', format: (value) => value.toFixed(2) },
+            { key: 'strength_workouts', label: 'Weight Sessions', format: formatWhole },
+            // Intensity is scored from 0 to 100
+            { key: 'avg_run_intensity', label: 'Avg Run Intensity', format: formatWhole },
+            { key: 'avg_strength_intensity', label: 'Avg Weights Intensity', format: formatWhole },
+            // Fewer seconds is faster
+            { key: 'avg_mile_seconds', label: 'Avg Mile', format: formatPace, lowerIsBetter: true },
+        ],
+    },
+];
 
 function StatsTable({ year }) {
+    const [selectedTab, setSelectedTab] = useState('health');
     const { data, error, loading } = useApiData(`/api/monthly-stats?year=${year}`);
 
     // Calculate min and max for each column
@@ -24,7 +63,7 @@ function StatsTable({ year }) {
     };
 
     // Helper function to determine cell color based on value within column range
-    const getCellStyle = (value, columnName) => {
+    const getCellStyle = (value, { key, lowerIsBetter }) => {
         if (value === null || value === undefined || value === 'N/A') {
             return {};
         }
@@ -34,7 +73,7 @@ function StatsTable({ year }) {
             return {};
         }
 
-        const { min, max } = getColumnStats(columnName);
+        const { min, max } = getColumnStats(key);
 
         // If all values are the same, use a medium intensity
         if (min === max) {
@@ -45,7 +84,8 @@ function StatsTable({ year }) {
         }
 
         // Normalize value between 0 and 1
-        const normalized = (numValue - min) / (max - min);
+        const position = (numValue - min) / (max - min);
+        const normalized = lowerIsBetter ? 1 - position : position;
 
         // Map to green intensity (0.1 to 0.6 for background, lighter for lower values)
         const intensity = 0.1 + (normalized * 0.5);
@@ -66,19 +106,31 @@ function StatsTable({ year }) {
     if (error) return <div className="stats-table-container">Error: {error}</div>;
     if (data.length === 0) return <div className="stats-table-container">No data available</div>;
 
-    // Define which columns to display (excluding year and month)
-    const columns = Object.keys(data[0]).filter(key => !['year', 'month'].includes(key));
+    const { columns } = TABS.find(tab => tab.key === selectedTab);
 
     return (
         <div className="stats-table-container">
             <h3>Monthly Statistics</h3>
+            <div className="stats-table-tabs">
+                {TABS.map(tab => (
+                    <button
+                        key={tab.key}
+                        type="button"
+                        className="stats-table-tab"
+                        aria-pressed={tab.key === selectedTab}
+                        onClick={() => setSelectedTab(tab.key)}
+                    >
+                        {tab.label}
+                    </button>
+                ))}
+            </div>
             <div className="stats-table-wrapper">
                 <table className="stats-table">
                     <thead>
                         <tr>
                             <th>MONTH</th>
                             {columns.map(col => (
-                                <th key={col}>{tidyColumnName(col)}</th>
+                                <th key={col.key}>{col.label.toUpperCase()}</th>
                             ))}
                         </tr>
                     </thead>
@@ -87,12 +139,8 @@ function StatsTable({ year }) {
                             <tr key={idx}>
                                 <td>{formatMonth(row.year, row.month).toUpperCase()}</td>
                                 {columns.map(col => (
-                                    <td key={col} style={getCellStyle(row[col], col)}>
-                                        {row[col] !== null && row[col] !== undefined
-                                            ? typeof row[col] === 'number'
-                                                ? row[col].toFixed(2)
-                                                : row[col]
-                                            : 'N/A'}
+                                    <td key={col.key} style={getCellStyle(row[col.key], col)}>
+                                        {row[col.key] == null ? 'N/A' : col.format(Number(row[col.key]))}
                                     </td>
                                 ))}
                             </tr>

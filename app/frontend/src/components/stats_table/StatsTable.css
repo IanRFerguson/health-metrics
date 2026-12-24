@@ -13,6 +13,34 @@
     text-align: center;
 }
 
+.stats-table-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.stats-table-tab {
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.stats-table-tab:hover {
+    color: rgba(255, 255, 255, 0.87);
+}
+
+.stats-table-tab[aria-pressed="true"] {
+    color: rgba(255, 255, 255, 0.95);
+    border-bottom-color: rgb(34, 197, 94);
+}
+
 .stats-table-wrapper {
     overflow-x: auto;
 }
