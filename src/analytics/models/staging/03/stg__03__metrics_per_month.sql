@@ -15,9 +15,12 @@ WITH
             EXTRACT(YEAR FROM target_date) AS year,
             EXTRACT(MONTH FROM target_date) AS month,
             COUNTIF(is_good_day) AS good_days,
-            good_days / COUNT(*) AS pct_good_days
 
-        FROM base
+            -- NOTE: is_good_day is NULL when there wasn't enough data to judge
+            -- the day, so those days are left out rather than counted as misses
+            SAFE_DIVIDE(COUNTIF(is_good_day), COUNT(is_good_day)) AS pct_good_days
+
+        FROM {{ ref("stg__03__metrics_per_day") }}
         GROUP BY year, month
     ),
 

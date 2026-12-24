@@ -72,6 +72,7 @@ def get_monthly_stats():
         avg_weight_lb,
         avg_daily_protein,
         avg_step_count,
+        pct_good_days * 100.0 AS pct_good_days,
 
         -- Exercise
         pct_weeks_running_goal_met * 100.0 AS pct_weeks_running_goal_met,
