@@ -62,16 +62,25 @@ def get_monthly_stats():
 
     # TODO - Let's move the project / dataset to a config at some point
     query = f"""
-    SELECT 
+    SELECT
         year,
         month,
-        strength_workouts,
+
+        -- Health
+        min_weight_lb,
+        max_weight_lb,
+        avg_weight_lb,
+        avg_daily_protein,
+        avg_step_count,
+
+        -- Exercise
+        pct_weeks_running_goal_met * 100.0 AS pct_weeks_running_goal_met,
         running_workouts,
         total_miles_run,
-        pct_weeks_running_goal_met * 100.0 AS pct_weeks_running_goal_met,
-        avg_step_count,
-        avg_weight_lb,
-        weight_loss_since_new_year_pct
+        strength_workouts,
+        avg_run_intensity,
+        avg_strength_intensity,
+        avg_mile_seconds
     FROM `ian-is-online.health_metrics_marts.metrics_per_month`
     WHERE year = {SELECTED_YEAR}
     ORDER BY year, month
