@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 health wrapped</title>
+<meta name="claude:search" content="A year-in-review story of one person's 2026 health data: steps, workouts, food log and weight. It reads like an annual music recap, with bold full-width colour bands, giant numbers, a year-of-steps dot calendar, top foods ranked like a playlist and a weight chart set against food-logging consistency. Ends with what went well and goals for 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800;62..125,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#555,#b5b5b5);--line:light-dark(#e4e4e4,#2c2c2c);
+--coral:#ff4a2e;--cobalt:#2340ff;--lemon:#f2e94e;--pink:#ff9fcf;--black:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Archivo,Impact,sans-serif;font-stretch:112%;font-weight:900;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.4vw,80px)}
+h2{font-size:clamp(34px,5.2vw,60px);max-width:16ch}
+h3{font-size:22px;font-weight:800}
+p{margin:0;max-width:62ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font-weight:600;font-size:17px;margin-bottom:14px;opacity:.85}
+.lede{font-size:clamp(17px,1.6vw,20px);margin-top:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px);align-items:start}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px 32px;margin-top:40px}
+.stat .big{font-size:clamp(40px,5vw,64px)}
+.stat p{font-size:15px;margin-top:6px}
+.small{font-size:14px;opacity:.8}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--black);position:sticky;top:0;z-index:5}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:99px;border:1px solid #444}
+nav a:hover,nav a:focus-visible{background:#fff;color:#111;outline:none}
+
+/* hero */
+.hero{background:var(--black);color:#fff}
+.hero h1 span{display:block;color:var(--lemon)}
+.cal{display:grid;margin-inline:auto;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:28px}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:#2a2a2a}
+.cal i.e{background:transparent}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:#ccc}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.hero .bignum{font-size:clamp(52px,7.6vw,104px);color:var(--lemon);font-family:Archivo,Impact,sans-serif;font-weight:900;font-stretch:125%;line-height:.95;margin-top:28px}
+
+/* moves */
+.moves{background:var(--cobalt);color:#fff}
+.moves .accent{color:var(--lemon)}
+.bars{display:grid;gap:14px;margin-top:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;align-items:center;gap:12px;font-weight:600}
+.bar div{height:34px;border-radius:4px;background:rgba(255,255,255,.18)}
+.bar div i{display:block;height:100%;border-radius:4px;background:var(--lemon)}
+.bar span:last-child{text-align:right;font-family:Archivo,sans-serif;font-weight:800;font-size:20px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:180px;margin-top:20px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}
+.months i{display:block;background:#fff;border-radius:3px 3px 0 0}
+.months b{font-weight:600;font-size:13px;margin-bottom:4px}
+
+/* foods */
+.foods{background:var(--pink);color:#111}
+ol.top{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+ol.top li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid rgba(0,0,0,.12)}
+ol.top .n{font-family:Archivo,sans-serif;font-weight:900;font-size:28px}
+ol.top .t{font-weight:600;font-size:17px;line-height:1.25}
+ol.top .t small{display:block;font-weight:400;font-size:14px;opacity:.75}
+ol.top .c{font-family:Archivo,sans-serif;font-weight:800;font-size:22px}
+.card{background:rgba(255,255,255,.55);border-radius:10px;padding:22px}
+.card h3{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{background:#111;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px}
+.chips.bad span{background:#fff;color:#111}
+
+/* twist */
+.twist{background:var(--lemon);color:#111}
+#wchart{width:100%;height:420px;display:block;margin-top:28px}
+#wchart text{font:13px Inter,sans-serif;fill:#111}
+#wchart .lab{font-weight:600}
+
+/* findings */
+.find{background:var(--bg);color:var(--ink)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px;margin-top:40px}
+.cmp article{border-top:3px solid var(--ink);padding-top:18px}
+.cmp h3{font-size:24px;margin-bottom:8px}
+.pair{display:grid;gap:10px;margin:16px 0 12px}
+.pair div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.pair .track{position:relative;height:28px;background:var(--line);border-radius:3px}
+.pair .track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.pair .track em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;font-size:14px;padding:0 8px;white-space:nowrap}
+.mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.find p{color:var(--soft)}
+.find p b{color:var(--ink)}
+.h2h{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px;margin-top:40px;padding:24px;border-radius:10px;background:light-dark(#f3f3f3,#1d1d1d)}
+.h2h .big{font-size:clamp(28px,3.4vw,40px)}
+.h2h .up{color:var(--coral)}
+.h2h p{font-size:14px}
+
+/* well / next */
+.well{background:var(--black);color:#fff}
+.well ul,.next ol{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.well li{border-top:2px solid var(--lemon);padding-top:14px}
+.well li b{display:block;font-family:Archivo,sans-serif;font-weight:800;font-size:22px;line-height:1.15;margin-bottom:6px;color:var(--lemon)}
+.well li span{color:#ddd}
+.next{background:var(--coral);color:#111}
+.next li{background:#111;color:#fff;border-radius:10px;padding:24px}
+.next li .goal{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--coral)}
+.next li h3{margin:10px 0 8px}
+.next li p{color:#ddd;font-size:15px}
+.end{background:var(--black);color:#fff;text-align:left}
+.end .line{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;font-size:clamp(30px,4.6vw,56px);line-height:1.05;max-width:20ch}
+.end .line span{color:var(--lemon)}
+details{margin-top:48px;color:#bbb;font-size:14px;max-width:80ch}
+details summary{cursor:pointer;font-weight:600;color:#fff;padding:10px 0;min-height:44px}
+details li{margin-bottom:6px}
+@media(max-width:600px){.bar{grid-template-columns:5.5em minmax(0,1fr) 3em}.pair div{grid-template-columns:1fr}#wchart{height:360px}.months{height:140px}.months b{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.cal i{animation:pop .5s backwards}@keyframes pop{from{opacity:0}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="grid2" style="align-items:end">
+    <div>
+      <p class="kick">Your 2026 health, wrapped</p>
+      <h1>You moved all year. <span>The scale followed the logbook.</span></h1>
+      <p class="lede">You were active almost every day from January to December. Your weight dropped while you were logging food and weighing in, and climbed back each time you stopped.</p>
+    </div>
+    <div>
+      <div class="bignum">4,737,511</div>
+      <p class="lede" style="margin-top:6px">steps in 2026: about 14,500 a day.</p>
+    </div>
+    </div>
+    <div>
+      <div class="cal" id="cal" role="img" aria-label="Calendar of 2026, one square per day, coloured by step count"></div>
+      <div class="legend"><span><b style="background:#2a2a2a"></b>Under 10k</span><span><b style="background:#8a8420"></b>10k–15k</span><span><b style="background:#f2e94e"></b>15k+</span><span><b style="background:#ff4a2e"></b>25k+</span><span><b style="background:transparent;border:1px solid #555"></b>No data</span></div>
+      <div class="stats" style="margin-top:28px">
+        <div class="stat"><div class="big">242</div><p>days over 10,000 steps, out of 327 with data (74%)</p></div>
+        <div class="stat"><div class="big">18</div><p>days in a row over 10k, your longest streak (Sep 10–27)</p></div>
+        <div class="stat"><div class="big">39,966</div><p>steps on Tue, Jun 2, the day of your 10.1-mile run</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#moves">Your moves</a><a href="#foods">Top foods</a><a href="#twist">The plot twist</a><a href="#findings">What moved the scale</a><a href="#well">What went well</a><a href="#next">2027</a><a href="/">Back to dashboard</a>
+</nav>
+
+<section class="band moves" id="moves">
+  <div class="wrap">
+    <p class="kick">Your top moves</p>
+    <h2>465 workouts. <span class="accent">376 miles</span> run.</h2>
+    <div class="grid2" style="margin-top:36px">
+      <div>
+        <h3 style="margin-bottom:16px">What you did</h3>
+        <div class="bars" id="types"></div>
+        <div class="stats">
+          <div class="stat"><div class="big accent">29,255</div><p>exercise minutes, about 81 a day</p></div>
+          <div class="stat"><div class="big accent">226</div><p>workouts before noon. You're a morning mover; just 45 came after dark.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>Miles run, month by month</h3>
+        <div class="months" id="miles"></div>
+        <div class="stats">
+          <div class="stat"><div class="big accent">10.1 mi</div><p>longest run, Jun 2, at 10:16 a mile</p></div>
+          <div class="stat"><div class="big accent">9:15</div><p>fastest pace for 3+ miles (3.01 mi on Oct 9)</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band foods" id="foods">
+  <div class="wrap">
+    <p class="kick">Your top foods</p>
+    <h2>1,725 things eaten. 534 different foods.</h2>
+    <div class="grid2" style="margin-top:36px">
+      <div>
+        <ol class="top" id="top"></ol>
+        <p class="small" style="margin-top:10px">Score is the healthiness rating (1–10) your Gemini scorer gave each item.</p>
+      </div>
+      <div>
+        <div class="stats" style="margin-top:0">
+          <div class="stat"><div class="big">123 g</div><p>protein on an average logged day (estimated)</p></div>
+          <div class="stat"><div class="big">53%</div><p>of everything you logged scored 7 or more out of 10</p></div>
+          <div class="stat"><div class="big">229</div><p>coffees and cold brews logged</p></div>
+          <div class="stat"><div class="big">185</div><p>vegetable servings. Broccoli and spinach led.</p></div>
+        </div>
+        <div class="card" style="margin-top:32px">
+          <h3>Best food day: Thu, Feb 26 (8.99)</h3>
+          <p>Chicken thighs and roasted sweet potato, Brussels sprouts and mushrooms, twice. Plus cottage cheese, a Quest bar and Greek yogurt with berries.</p>
+          <div class="chips"><span>Cottage cheese</span><span>Chicken thighs</span><span>Roasted vegetables</span><span>Greek yogurt</span></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Worst food day: Sat, Feb 14 (3.33)</h3>
+          <p>Valentine's Day. Half an almond loaf, half a biscuit, a frosted Diet Dr. Pepper, Chick-fil-A tenders and fries, and Lesser Evil Space Balls.</p>
+          <div class="chips bad"><span>Almond loaf</span><span>Chick-fil-A</span><span>Frosted Diet Dr. Pepper</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band twist" id="twist">
+  <div class="wrap">
+    <p class="kick">The plot twist</p>
+    <h2>Down 10 lb by April. Up 18 by December.</h2>
+    <p class="lede">You started the year around 220 and hit 209.6 on Apr 24, losing about 0.4 lb a week. Then you gained about 0.3 lb a week until a 228.0 peak on Dec 1. The bars show how many days you logged food each week. Each jump comes right after a stretch with almost no logging.</p>
+    <svg id="wchart" role="img" aria-label="Weekly average weight in 2026 above weekly days of food logged"></svg>
+    <div class="stats">
+      <div class="stat"><div class="big">+19 lb</div><p>gained across three gaps in logging and weigh-ins: mid-July (+8.2), early October (+4.4) and Thanksgiving (+6.4)</p></div>
+      <div class="stat"><div class="big">−7.4 lb</div><p>since the Dec 1 peak. December is already heading back down.</p></div>
+      <div class="stat"><div class="big">155</div><p>weigh-ins all year: 98 from January to June and 57 from July to December</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band find" id="findings">
+  <div class="wrap">
+    <p class="kick">What moved the scale</p>
+    <h2>Logging food was the biggest lever. Steps came second.</h2>
+    <p class="lede">For each week, I compared what you did with how your weight changed the following week. Bars show the average change. Left of the line is a loss, right is a gain.</p>
+    <div class="cmp" id="cmp"></div>
+
+    <h3 style="margin-top:64px;font-size:28px">First half vs. second half</h3>
+    <p style="margin-top:8px">You didn't work out less. You logged less.</p>
+    <div class="h2h" id="h2h"></div>
+
+    <div class="cmp">
+      <article>
+        <h3>Weekends are the weak spot</h3>
+        <div class="pair" id="dow"></div>
+        <p>Share of judged days that counted as good days, by day of week. Your food scores average <b>5.6 on weekends and 6.7 on weekdays</b>.</p>
+      </article>
+      <article>
+        <h3>Food quality stayed steady. Quantity is the unknown.</h3>
+        <p style="margin-top:12px">Your average food score was <b>6.52 from January to June and 6.56 from July to December</b>. When you logged, you ate about as well as before. The difference is in the days with no log.</p>
+        <p style="margin-top:12px">Calorie estimates look like they fell in the fall (about 740 a day in September), but that's because you logged less of each day: <b>10.7 items a day in January, 5.3 in October</b>. So I didn't compare calories between months.</p>
+      </article>
+      <article>
+        <h3>Activity didn't change what you ate</h3>
+        <p style="margin-top:12px">On days with 10k+ steps your food score was <b>6.55</b>, and on lighter days it was <b>6.48</b>. Calories were nearly identical too (1,691 and 1,694). Big step days didn't lead to eating more, which is good news.</p>
+        <p style="margin-top:12px"><b>141 of 214</b> judged days (66%) met your own good-day bar.</p>
+      </article>
+    </div>
+    <p class="small" style="margin-top:32px">These are correlations from about 48 weeks of data. They don't prove cause and effect, and the logging and step effects overlap: weeks with more logging also tended to have more steps.</p>
+  </div>
+</section>
+
+<section class="band well" id="well">
+  <div class="wrap">
+    <p class="kick">What went well</p>
+    <h2>The habits you built this year</h2>
+    <ul>
+      <li><b>You showed up every month</b><span>Your daily average never dropped below 11,000 steps in any month. You worked out on 262 different days.</span></li>
+      <li><b>Your January–April run worked</b><span>You logged almost every day and weighed in often, and lost 10 lb in 16 weeks at a steady pace.</span></li>
+      <li><b>Protein was on point</b><span>You averaged about 123 g a day on logged days, from cottage cheese, Quest bars, protein shakes, chicken and eggs.</span></li>
+      <li><b>You built a running base</b><span>You ran 111 times, regularly ran 10+ miles a week through June, and finished a 10.1-mile run.</span></li>
+      <li><b>Your go-to foods are good ones</b><span>Most of your top 10 score 7.5 or higher. Your defaults are healthy.</span></li>
+      <li><b>You're bouncing back</b><span>You're down 7.4 lb from the Dec 1 peak, and mid-December was one of your most active weeks of the year.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band next" id="next">
+  <div class="wrap">
+    <p class="kick">For 2027</p>
+    <h2>Five goals for next year</h2>
+    <ol>
+      <li><div class="goal">5 of 7</div><h3>Log at least five days every week</h3><p>You did this in 31 of 52 weeks in 2026. Your weight went down after those weeks and up after the rest. Aim for 52 of 52, even if some logs are rough ("pizza, 3 slices" still counts).</p></li>
+      <li><div class="goal">Saturday</div><h3>Plan your weekends</h3><p>Saturdays were good days only 35% of the time, compared with 82% of Tuesdays. Plan one meal ahead and keep your morning walk or run on weekends.</p></li>
+      <li><div class="goal">2× a week</div><h3>Lift twice a week</h3><p>You did 54 strength sessions this year, about one a week, and they dropped off after February. More muscle helps you hold onto weight loss. Aim for 100.</p></li>
+      <li><div class="goal">13.1</div><h3>Run a half marathon</h3><p>Your longest run was 10.1 miles. Your monthly mileage fell from about 40 in the first half to about 22 in the second. A spring race on the calendar gives you a reason to get back to 10 miles a week.</p></li>
+      <li><div class="goal">July · Nov</div><h3>Plan ahead for summer and the holidays</h3><p>The two biggest jumps this year came in mid-July and over Thanksgiving, and both were stretches when you stopped logging and weighing in. When those stretches start, keep weighing in every day, even if nothing else happens.</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band end">
+  <div class="wrap">
+    <p class="line">Your 2026 in one line: <span>you moved like an athlete all year</span>, and ate like one whenever you were keeping track.</p>
+    <p class="lede" style="color:#ccc">Next goal: get back below the April low of 209.6, and stay there this time.</p>
+    <p style="margin-top:24px"><a href="/" style="color:#f2e94e;font-weight:600">← Back to the dashboard</a></p>
+    <details>
+      <summary>About the data</summary>
+      <ul>
+        <li>Source: the health_metrics_marts views in BigQuery (metrics_per_day, workouts), Jan 1 to Dec 25, 2026. Activity and weight come from Apple Health and food from your SMS food journal.</li>
+        <li>Food scores, calories and protein are Gemini estimates for each logged item. They only cover the days you logged (221 of 359).</li>
+        <li>The pipeline carries weight forward between weigh-ins, so I estimated the number of weigh-ins from the days your weight changed (155). Weekly weight is the average of the carried-forward daily values.</li>
+        <li>There's no data from Nov 15 to Nov 29 or on Oct 25. Those days are left blank, not counted as zero.</li>
+        <li>"Next week" comparisons pair each Monday–Sunday week with the change in average weight the following week (48 weeks). Groups are split at 5 logged days, or at the median for steps and workouts.</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+<script>
+{
+const STEPS=[7193, 8219, 11814, 6208, 11182, 9273, 8610, 15136, 12977, 30245, 18399, 11496, 11375, 11840, 17598, 8853, 9759, 11506, 14999, 10566, 10109, 14853, 15116, 6140, 6617, 6351, 8933, 10759, 17233, 8780, 15599, 21921, 11528, 15406, 6412, 21214, 33492, 6591, 7921, 5673, 11673, 6838, 6851, 22803, 22414, 22140, 16308, 7094, 19599, 8351, 11139, 31366, 11422, 6574, 11408, 11668, 10506, 21779, 26495, 12534, 16665, 10059, 20624, 10959, 27243, 15649, 9712, 19610, 14448, 12951, 14096, 13813, 15916, 12428, 13281, 22867, 16730, 35503, 29200, 25304, 16258, 7753, 3889, 24899, 17071, 8074, 24054, 850, 18222, 18748, 12121, 11600, 15433, 12830, 10029, 12633, 17586, 9307, 13686, 15040, 18027, 16920, 17220, 15935, 14319, 11315, 19973, 21410, 13700, 16134, 9094, 7827, 23255, 20412, 15675, 17324, 8457, 9290, 12029, 6668, 32091, 16081, 21300, 17020, 11401, 13226, 19264, 21981, 14729, 32077, 14392, 13081, 18730, 14992, 8056, null, 814, 14849, 16807, 8353, 15179, 5613, 8604, 8177, 14773, 23733, 12697, 205, 5013, null, null, 6843, 39966, 29193, 27322, 25490, 9982, null, 19936, 18452, 18347, 18638, 18488, 12690, 5885, 20792, 17910, 15956, 21896, 18384, 4379, 12371, 26524, 8031, 18625, 12641, 3818, 3264, 109, 14362, 11249, 19340, 17206, 24129, 17224, 20614, 13209, 9883, 12407, 17250, 24848, 8159, 5541, 51, 6797, 3995, 1330, 12396, 6070, 25167, 12515, 7745, 15264, 13850, 7926, 299, 14172, 5328, 6074, 11150, 3556, 2834, 2100, 5034, 8842, 12887, 5860, 7183, 16624, 14310, 16469, 15654, 14277, 14260, 12446, 19719, 23303, 11025, 18271, 16580, 9412, 21240, 25948, 12504, 17988, 16056, 12826, 15501, 6064, 21375, null, null, 13705, 18054, 16406, 19775, 20871, 22897, 23274, 17501, 16687, 5266, 11224, 17948, 15214, 10977, 19890, 11960, 13962, 18922, 26216, 26218, 22133, 18394, 17594, 14687, 22642, 15653, 11330, 12286, 8465, 15663, 20343, 20898, null, 2726, 8960, 6895, 5776, 15838, 3765, 6096, null, null, null, null, 25286, 10506, 15683, 14129, 13121, 11702, 18468, 17367, 20707, 20298, null, null, 13929, 11669, 9770, 19812, 11150, null, null, 13124, 27053, 16399, 17498, 12450, 30451, 16212, 10777, 9902, 35892, 16611, 16482, 1712, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 15102, 18335, 22306, 14304, 9926, 15628, 18419, 14158, 17787, 15881, 19140, 8763, 17359, null, 17843, 10910, 11691, 19684, 25379, 29915, 11268, 10167, null, 10385, 3987, 56];
+const $=id=>document.getElementById(id);
+
+/* calendar: Jan 1 2026 is a Thursday; rows Mon..Sun */
+{
+  const col=v=>v==null?'e':v>=25000?'#ff4a2e':v>=15000?'#f2e94e':v>=10000?'#8a8420':'#2a2a2a';
+  let h='<i class="e"></i>'.repeat(3);
+  STEPS.forEach((v,i)=>{const c=col(v);h+=c==='e'?'<i class="e" style="outline:1px solid #333;outline-offset:-1px"></i>':`<i style="background:${c};animation-delay:${(i*3)}ms"></i>`});
+  $('cal').innerHTML=h;
+}
+
+/* workout types */
+{
+  const T=[['Walks',298],['Runs',111],['Strength',54],['Other',2]];
+  $('types').innerHTML=T.map(([n,v])=>`<div class="bar"><span>${n}</span><div><i style="width:${v/298*100}%"></i></div><span>${v}</span></div>`).join('');
+}
+
+/* monthly miles */
+{
+  const M=[37.5,45.2,30.2,40.8,41.9,47.5,18.8,32.7,31.9,30.0,4.5,14.7],L='JFMAMJJASOND';
+  $('miles').innerHTML=M.map((v,i)=>`<div><b>${Math.round(v)}</b><i style="height:${v/47.5*78}%"></i><span>${L[i]}</span></div>`).join('');
+}
+
+/* top foods */
+{
+  const F=[['Quest bars','all kinds · score 7.5–8.5',129],['Cold brew with half and half','6.0',106],['Diet Dr. Pepper','3.0',75],['Cottage cheese','all kinds · 9.8',64],['Coffee with half and half','4.5',53],['Protein bar','9.0',47],['Black coffee','5.0',44],['Protein shake','9.5',41],['Yogurt with berries and honey','7.5',39],['Popcorn','5.5',30]];
+  $('top').innerHTML=F.map(([n,s,c],i)=>`<li><span class="n">${i+1}</span><span class="t">${n}<small>${/^\d/.test(s)?'Score '+s:s}</small></span><span class="c">${c}×</span></li>`).join('');
+}
+
+/* next-week comparisons: diverging bars, scale ±1 lb */
+{
+  const G=[
+    ['Food logging','Weeks with 5+ days logged vs. fewer',[['5+ days logged',-0.46,31],['Under 5 days',0.61,17]],'This was your clearest signal. Over two-week stretches, logging more than 70% of days kept weight flat (−0.03 lb), while logging less than 35% added about 1 lb.'],
+    ['Steps','Weeks above vs. below your median (about 15k a day)',[['Above median',-0.72,24],['Below median',0.56,24]],'Of everything you track, weekly steps had the strongest correlation with next week’s weight change (r = −0.56). Hold onto your 15k-a-day weeks.'],
+    ['Workouts','Weeks with more vs. fewer logged workouts',[['More workouts',-0.34,26],['Fewer workouts',0.22,22]],'Workouts help, but less than steps. Most of your workouts were walks, so the two overlap a lot.']
+  ];
+  const bar=([l,v,n])=>{const w=Math.abs(v)*50,left=v<0?50-w:50,c=v<0?'var(--cobalt)':'var(--coral)';
+    const lab=`${v>0?'+':'−'}${Math.abs(v).toFixed(2)} lb`;
+    const em=v<0?`right:${100-left}%`:`left:${left+w}%`;
+    return `<div><span>${l} <span class="small">(${n} wks)</span></span><span class="track"><i style="left:${left}%;width:${w}%;background:${c}"></i><span class="mid"></span><em style="${em}">${lab}</em></span></div>`};
+  $('cmp').innerHTML=G.map(([h,sub,rows,txt])=>`<article><h3>${h}</h3><p class="small">${sub}</p><div class="pair">${rows.map(bar).join('')}</div><p>${txt}</p></article>`).join('');
+}
+
+/* H1 vs H2 */
+{
+  const H=[['Exercise min/day','89','94',0],['Workouts','222','243',0],['Days over 10k','73%','75%',0],['Days food logged','79%','54%',1],['Weigh-ins','98','57',1],['Miles run','243','133',1],['Weight trend, lb/wk','−0.44','+0.32',1]];
+  $('h2h').innerHTML=H.map(([l,a,b,bad])=>`<div><p>${l}</p><div class="big ${bad?'up':''}">${b}</div><p class="small">Jan–Jun: ${a}</p></div>`).join('');
+}
+
+/* good-day rate by weekday */
+{
+  const D=[['Monday',.70],['Tuesday',.82],['Wednesday',.77],['Thursday',.74],['Friday',.47],['Saturday',.35],['Sunday',.46]];
+  $('dow').innerHTML=D.map(([d,v])=>`<div><span>${d}</span><span class="track"><i style="left:0;width:${v*100}%;background:${v<.5?'var(--coral)':'var(--cobalt)'}"></i><em style="left:${v*100}%">${Math.round(v*100)}%</em></span></div>`).join('');
+}
+
+/* weight chart */
+{
+  const W=[219.9,219.3,217.7,216.4,216.7,215.5,214.5,213.8,213.7,213.5,213.5,212.8,211.8,212.3,212.2,213.9,211.9,213.1,213.9,213.1,214.4,214.4,216.1,216.1,215.3,214.5,214.9,214.8,214.8,219.5,220.5,221.9,221.9,221.5,220.2,220.2,218.3,220.2,218.1,219.0,217.6,222.1,222.5,221.4,221.8,221.5,null,null,226.2,225.0,222.4,220.6];
+  const LG=[4,7,7,7,7,7,6,7,5,5,7,5,0,4,5,2,5,6,6,4,7,2,6,6,7,3,5,6,1,0,0,7,7,7,5,6,3,5,2,2,0,1,5,5,5,2,0,0,5,1,4,0];
+  const start=Date.UTC(2025,11,29),day=864e5;
+  const svg=$('wchart');
+  const draw=()=>{
+    const Wd=svg.clientWidth,Ht=svg.clientHeight,pl=44,pr=16,pt=40,bh=Math.min(80,Ht*.2),pb=bh+34,ch=Ht-pt-pb;
+    const x=i=>pl+(i+.5)*(Wd-pl-pr)/W.length, ymin=208,ymax=230, y=v=>pt+(ymax-v)/(ymax-ymin)*ch;
+    const bw=Math.max(2,(Wd-pl-pr)/W.length-2);
+    let s='';
+    for(let v=210;v<=230;v+=5)s+=`<line x1="${pl}" x2="${Wd-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#111" stroke-opacity=".15"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+    // gap shading: weeks 46-47 no data
+    s+=`<rect x="${x(46)-bw/2-1}" y="${pt}" width="${x(47)-x(46)+bw+2}" height="${ch}" fill="#111" fill-opacity=".08"/><text x="${(x(46)+x(47))/2}" y="${pt+ch-8}" text-anchor="middle" class="small">no data</text>`;
+    // line segments
+    let d='',pen=false;W.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true});
+    s+=`<path d="${d}" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    // annotations: daily low Apr 24 (wk 16) 209.6; peak Dec 1 (wk 48) 228.0
+    const ann=(i,v,txt,dy,anchor)=>(v=W[i],`<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="#ff4a2e" stroke="#111" stroke-width="2"/><text x="${x(i)}" y="${y(v)+dy}" text-anchor="${anchor}" class="lab">${txt}</text>`);
+    s+=ann(16,209.6,'Apr 24 low · 209.6',22,'middle');
+    s+=ann(48,228.0,'Dec 1 peak · 228.0',-14,Wd<560?'end':'middle');
+    s+=`<text x="${x(29)}" y="${y(223.5)}" text-anchor="middle" class="lab">July gap</text>`;
+    // logging bars
+    const by=Ht-26;
+    LG.forEach((v,i)=>{const h=v/7*bh;s+=`<rect x="${x(i)-bw/2}" y="${by-h}" width="${bw}" height="${Math.max(h,1)}" fill="${v>=5?'#111':'#ff4a2e'}"/>`});
+    s+=`<text x="${pl}" y="${by-bh-6}" class="lab">Days logged per week (black = 5+)</text>`;
+    ['Jan','Mar','May','Jul','Sep','Nov'].forEach((m,k)=>{const t=Date.UTC(2026,k*2,1),i=(t-start)/day/7;s+=`<text x="${x(i)}" y="${Ht-6}" text-anchor="middle">${m}</text>`});
+    s+=`<text x="${pl}" y="${pt-16}" class="lab">Weekly average weight (lb)</text>`;
+    svg.innerHTML=s;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+}
+</script>
+</body>
+</html>

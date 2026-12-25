@@ -1,0 +1,26 @@
+.wrapped-link-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto 60px;
+}
+
+.wrapped-link {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+    background-color: #f2e94e;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.wrapped-link:hover {
+    color: #111;
+    background-color: #fff36b;
+}
+
+.wrapped-link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
